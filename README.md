@@ -1,22 +1,34 @@
-# La Madone — Étude de cas commerciale
+# LA MADONE — Site vitrine multilingue
 
-Page web statique présentant le projet La Madone comme une étude de cas commerciale destinée à un portfolio professionnel.
+Site statique HTML/CSS/JavaScript, prêt à publier sur GitHub Pages.
 
-## Fichiers
-- `index.html` : page complète (HTML, CSS et JavaScript intégrés).
+## Contenu
+- `index.html` : site responsive avec accueil, présentation, avantages, carte, services, réservation et galerie.
+- `assets/` : les 10 visuels fournis, optimisés au format WebP.
 
-## Publier sur GitHub Pages
-1. Crée un dépôt GitHub, par exemple `la-madone-etude-de-cas`.
-2. Dépose `index.html` à la racine du dépôt.
-3. Ouvre **Settings → Pages**.
-4. Dans **Build and deployment**, sélectionne **Deploy from a branch**.
-5. Choisis la branche `main` et le dossier `/ (root)`, puis sauvegarde.
-6. Après le déploiement, GitHub affichera l'adresse publique du site dans la section Pages.
+## Langues
+- Français (langue par défaut)
+- English
+- العربية
+- Darija marocaine
 
-## Personnalisation avant publication
-- Dans `index.html`, remplace `VOTRE-EMAIL@EXEMPLE.COM` par ton adresse professionnelle.
-- Ajoute tes vraies captures d'écran si tu souhaites illustrer le prototype.
-- Vérifie les textes, les images, le menu et les prix avec le restaurant avant toute présentation comme projet officiellement livré.
+Le sélecteur de langue est dans l'en-tête. L'arabe et la darija activent l'affichage de droite à gauche (RTL).
 
-## Transparence
-Cette page présente le prototype et ses perspectives. Elle ne prétend pas que les réservations, les commandes, les paiements, la gestion des stocks ou l'administration sont déjà connectés à un backend.
+## Publication sur GitHub Pages
+1. Décompressez l'archive ZIP.
+2. Ouvrez votre dépôt GitHub.
+3. Téléversez `index.html` et le dossier `assets` à la racine du dépôt (pas le dossier parent).
+4. Faites un commit.
+5. Ouvrez **Settings → Pages**.
+6. Sélectionnez **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis sauvegardez.
+7. Attendez le déploiement et ouvrez l'URL affichée dans GitHub Pages.
+
+## À personnaliser avant la mise en ligne officielle
+- Confirmer le menu, les plats, les prix et les descriptions avec le restaurant.
+- Remplacer les visuels de référence par les photos officielles de La Madone lorsque disponibles.
+- Ajouter les coordonnées, horaires, téléphone et réseaux sociaux officiels.
+- Connecter le formulaire de réservation à un service réel (backend, email ou WhatsApp).
+- Les commandes, paiements et outils de gestion ne sont pas connectés dans cette version.
+
+## Important sur les visuels
+Les images fournies ont été intégrées dans le site comme visuels de référence et d'illustration. Certaines montrent des exemples d'interfaces de restaurants et de logiciels, et ne sont pas présentées comme des photos authentifiées de La Madone.

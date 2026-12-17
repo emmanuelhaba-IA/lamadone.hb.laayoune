@@ -3,232 +3,247 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Étude de cas commerciale du projet La Madone : une plateforme web multilingue pensée pour valoriser un restaurant à Laâyoune.">
-  <meta name="theme-color" content="#10100f">
-  <title>La Madone — Étude de cas | Emmanuel Haba</title>
+  <meta name="description" content="La Madone — une expérience gastronomique élégante à découvrir. Consultez la carte et préparez votre réservation.">
+  <meta name="theme-color" content="#10110f">
+  <title>La Madone | Restaurant & expérience culinaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#10100f;--panel:#191917;--panel2:#20201d;--gold:#c9a86a;
-      --gold2:#ead5a6;--text:#f4f0e8;--muted:#b9b2a5;--line:rgba(234,213,166,.18);
-      --max:1160px;--radius:22px;--shadow:0 24px 70px rgba(0,0,0,.28)
-    }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.65}
-    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-    .topbar{position:sticky;top:0;z-index:10;background:rgba(16,16,15,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:19px;color:var(--gold2)}
-    .navlinks{display:flex;gap:24px;align-items:center;font-size:13px;color:var(--muted)}
-    .navlinks a:hover{color:var(--gold2)}.pill{border:1px solid var(--gold);padding:10px 16px;border-radius:999px;color:var(--gold2)}
-    .hero{padding:100px 0 76px;position:relative;overflow:hidden}
-    .hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-150px;top:-190px;background:radial-gradient(circle,rgba(201,168,106,.16),transparent 68%);pointer-events:none}
-    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700}
-    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.12}
-    h1{font-size:clamp(48px,8vw,88px);max-width:850px;margin:22px 0}
-    h1 em{color:var(--gold2);font-style:normal}
-    .lead{font-size:18px;color:var(--muted);max-width:700px}
-    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:999px;background:var(--gold);color:#171510;font-weight:700;font-size:13px;border:1px solid var(--gold)}
-    .btn.secondary{background:transparent;color:var(--gold2)}
-    .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:68px}
-    .meta div{padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02)}
-    .meta small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
-    .meta strong{display:block;margin-top:5px;font-size:14px;font-weight:600}
-    section{padding:76px 0;border-top:1px solid var(--line)}
-    .section-head{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;margin-bottom:34px}
-    h2{font-size:clamp(34px,5vw,54px);margin:10px 0}
-    .section-intro{color:var(--muted);max-width:670px;margin:15px 0 0}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-    .card h3{font-size:25px;margin:0 0 12px}.card p{color:var(--muted);margin:0}
-    .problem-list,.feature-list{padding:0;margin:18px 0 0;list-style:none}
-    .problem-list li,.feature-list li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--muted)}
-    .problem-list li:before{content:"— ";color:var(--gold)}
-    .feature-list li:before{content:"✦ ";color:var(--gold)}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .feature{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;min-height:190px}
-    .feature .num{font-size:12px;color:var(--gold);letter-spacing:.12em}
-    .feature h3{font-size:23px;margin:14px 0 8px}.feature p{font-size:14px;color:var(--muted);margin:0}
-    .language-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-    .tag{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-size:12px}
-    .value-table{width:100%;border-collapse:collapse;margin-top:15px}
-    .value-table th,.value-table td{text-align:left;padding:16px;border-bottom:1px solid var(--line);vertical-align:top}
-    .value-table th{color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
-    .value-table td{color:var(--muted)}
-    .status{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .status .card{padding:26px}
-    .status h3{font-size:24px}
-    .status .done{color:#b9d6b3}.status .todo{color:var(--gold2)}
-    .notice{border-left:3px solid var(--gold);padding:18px 22px;background:rgba(201,168,106,.08);border-radius:0 14px 14px 0;color:var(--muted);margin-top:20px}
-    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
-    .step:before{counter-increment:step;content:"0" counter(step);color:var(--gold);font-size:13px;letter-spacing:.15em}
-    .step h3{font-size:22px;margin:13px 0 8px}.step p{color:var(--muted);font-size:14px;margin:0}
-    .cta{background:linear-gradient(135deg,#242117,#171715);border:1px solid var(--line);border-radius:28px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-    .cta h2{font-size:clamp(32px,4vw,46px);margin:10px 0}.cta p{color:var(--muted);max-width:610px}
-    footer{padding:30px 0;color:var(--muted);font-size:12px}
-    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
-    @media(max-width:800px){.navlinks{display:none}.meta{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:1fr;gap:8px}.feature-grid,.steps{grid-template-columns:1fr 1fr}.cta{display:block}.cta .btn{margin-top:15px}}
-    @media(max-width:560px){.wrap{width:min(100% - 28px,var(--max))}.hero{padding:72px 0 55px}.meta,.grid2,.feature-grid,.status,.steps{grid-template-columns:1fr}section{padding:58px 0}.card{padding:22px}.value-table th,.value-table td{padding:11px 8px;font-size:13px}.cta{padding:28px}}
+    :root{--bg:#10110f;--bg2:#171815;--gold:#c99b57;--gold2:#e5c58e;--cream:#f4efe6;--muted:#b9b5aa;--line:rgba(229,197,142,.2);--max:1200px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .header{position:fixed;z-index:20;top:0;left:0;right:0;background:rgba(12,13,12,.78);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.12)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .logo{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-size:23px;letter-spacing:.13em;color:var(--gold2);white-space:nowrap}
+    .logo-mark{font-family:serif;color:var(--gold);font-size:28px}
+    .links{display:flex;align-items:center;gap:27px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .links a{color:#eee;transition:.2s}.links a:hover{color:var(--gold2)}
+    .nav-actions{display:flex;align-items:center;gap:12px}.lang{background:#191a17;color:var(--cream);border:1px solid var(--line);border-radius:2px;padding:10px 9px;font:inherit;font-size:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#17140f;border:1px solid var(--gold);padding:14px 23px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:.25s;cursor:pointer}
+    .btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--cream);border-color:rgba(255,255,255,.55)}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;font-size:20px}
+    .hero{min-height:760px;height:100vh;max-height:950px;display:flex;align-items:center;position:relative;overflow:hidden;background:#141613}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,9,.96) 0%,rgba(8,10,9,.82) 38%,rgba(8,10,9,.15) 100%),url("assets/hero-food.webp") center 48%/cover no-repeat;transform:scale(1.02)}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,10,9,.35),transparent 35%,rgba(9,10,9,.18))}
+    .hero-content{position:relative;z-index:1;padding-top:90px;max-width:650px}
+    .eyebrow{color:var(--gold2);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+    h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.13}
+    h1{font-size:clamp(48px,7vw,88px);margin:22px 0 18px;max-width:690px}h1 span{color:var(--gold)}
+    .hero p{color:#e0ddd5;max-width:510px;font-size:16px}.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .scroll-note{position:absolute;z-index:2;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:#ddd;text-transform:uppercase}
+    section{padding:105px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:42px}
+    h2{font-size:clamp(36px,5vw,57px);margin:12px 0 0} .intro{max-width:520px;color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+    .about-image{position:relative;padding:0 30px 30px 0}.about-image img{width:100%;height:490px;object-fit:cover;object-position:center;border-radius:2px}
+    .about-image:after{content:"";position:absolute;right:0;bottom:0;width:65%;height:65%;border:1px solid var(--gold);z-index:-1}
+    .about-copy p{color:var(--muted)}.signature{font-family:"Playfair Display",serif;font-size:23px;color:var(--gold2);margin-top:28px}
+    .dark-section{background:var(--bg2)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .feature{background:var(--bg2);padding:34px 30px;min-height:220px}.feature .icon{font-size:25px;color:var(--gold);margin-bottom:20px}.feature h3{font-size:25px;margin:0 0 12px}.feature p{color:var(--muted);font-size:14px;margin:0}
+    .menu-panel{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .menu-photo{height:470px;overflow:hidden}.menu-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.menu-photo:hover img{transform:scale(1.04)}
+    .menu-copy p{color:var(--muted)}.menu-note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:24px 0;color:var(--gold2);font-size:13px}
+    .order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.order-card{background:#20211e;border:1px solid var(--line);overflow:hidden}.order-card img{width:100%;height:230px;object-fit:cover}.order-card div{padding:22px}.order-card h3{font-size:22px;margin:0 0 8px}.order-card p{font-size:13px;color:var(--muted);margin:0}
+    .reservation{background:linear-gradient(rgba(10,11,10,.88),rgba(10,11,10,.91)),url("assets/madone-reference-04.webp") center/cover fixed}
+    .reserve-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start}.reserve-copy p{color:var(--muted)}
+    form{background:#f1eee8;color:#1b1b18;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:17px}
+    label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+    input,select,textarea{width:100%;padding:13px 12px;border:1px solid #d4d0c8;background:white;color:#222;font:inherit;font-size:13px;border-radius:0}
+    .field.full{grid-column:1/-1}textarea{min-height:95px;resize:vertical}form .btn{grid-column:1/-1;border:0}
+    .form-message{grid-column:1/-1;font-size:13px;color:#315d35;margin:0;display:none}
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery figure{margin:0;overflow:hidden;position:relative;background:#222}.gallery figure:first-child{grid-row:span 2}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:.5s}.gallery figure:hover img{transform:scale(1.05)}
+    .gallery figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 17px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .contact{padding:75px 0;background:#0b0c0b;border-top:1px solid var(--line)}.contact-inner{display:flex;justify-content:space-between;gap:30px;align-items:center}
+    .contact h2{font-size:clamp(32px,4vw,48px)}.contact p{color:var(--muted);max-width:570px}
+    footer{padding:25px 0;border-top:1px solid var(--line);color:#aaa;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    [dir="rtl"]{text-align:right}[dir="rtl"] .hero:before{background-image:linear-gradient(270deg,rgba(8,10,9,.96) 0%,rgba(8,10,9,.82) 38%,rgba(8,10,9,.15) 100%),url("assets/hero-food.webp")}
+    [dir="rtl"] .about-image{padding:0 0 30px 30px}[dir="rtl"] .about-image:after{right:auto;left:0}
+    @media(max-width:950px){.links{gap:14px;font-size:10px}.nav{gap:12px}.about-grid,.reserve-grid{gap:35px}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.nav{height:70px}.links{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu-toggle{display:block}.nav-actions .btn{display:none}.hero{min-height:690px;height:90vh}.hero:before{background-position:58% center}.hero-content{padding-top:70px}.section-top{display:block}.intro{margin-top:20px}.about-grid,.menu-panel,.reserve-grid{grid-template-columns:1fr}.about-image img{height:350px}.feature-grid,.order-grid{grid-template-columns:1fr 1fr}.menu-photo{height:350px}section{padding:75px 0}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:230px 170px 170px}.gallery figure:first-child{grid-row:span 2}.contact-inner{display:block}.contact .btn{margin-top:15px}}
+    @media(max-width:520px){.wrap{width:calc(100% - 30px)}.logo{font-size:18px}.hero{min-height:650px}.hero p{font-size:14px}.hero-buttons .btn{width:100%}.feature-grid,.order-grid{grid-template-columns:1fr}.feature{min-height:auto}.gallery{grid-template-rows:210px 150px 150px;gap:8px}form{padding:22px;grid-template-columns:1fr}.field.full{grid-column:auto}.gallery figcaption{font-size:10px}.about-image{padding-right:15px}.about-image img{height:300px}}
   </style>
 </head>
 <body>
-<header class="topbar">
+<header class="header">
   <div class="wrap nav">
-    <a class="brand" href="#accueil">LA MADONE</a>
-    <nav class="navlinks" aria-label="Navigation principale">
-      <a href="#contexte">Contexte</a><a href="#solution">Solution</a><a href="#valeur">Valeur</a><a href="#realisation">Réalisation</a>
+    <a class="logo" href="#home"><span class="logo-mark">✦</span><span>LA MADONE</span></a>
+    <nav class="links" id="navLinks">
+      <a href="#home" data-i18n="navHome">Accueil</a><a href="#about" data-i18n="navAbout">À propos</a><a href="#why" data-i18n="navWhy">Pourquoi nous choisir</a><a href="#reservation" data-i18n="navBook">Réservation</a>
     </nav>
-    <a class="pill" href="#contact">Parlons de votre projet</a>
+    <div class="nav-actions">
+      <select class="lang" id="language" aria-label="Choisir la langue">
+        <option value="fr">FR</option><option value="en">EN</option><option value="ar">العربية</option><option value="darija">دارجة</option>
+      </select>
+      <a class="btn" href="#menu" data-i18n="viewMenu">Voir la carte</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="hero" id="accueil">
-    <div class="wrap">
-      <div class="eyebrow">Étude de cas commerciale · Restauration · Laâyoune</div>
-      <h1>Une expérience restaurant plus <em>visible</em>, plus accessible.</h1>
-      <p class="lead">La Madone est un projet de plateforme web multilingue conçu pour illustrer comment une présence numérique soignée peut aider un établissement de restauration à mieux présenter son univers et ses services.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#solution">Découvrir la solution</a>
-        <a class="btn secondary" href="#realisation">Voir l'état du projet</a>
-      </div>
-      <div class="meta">
-        <div><small>Secteur</small><strong>Restauration</strong></div>
-        <div><small>Localisation</small><strong>Laâyoune, Maroc</strong></div>
-        <div><small>Livrable</small><strong>Prototype web multilingue</strong></div>
-        <div><small>Réalisation</small><strong>Emmanuel Haba</strong></div>
+  <section class="hero" id="home">
+    <div class="wrap"><div class="hero-content">
+      <div class="eyebrow" data-i18n="heroEyebrow">Restaurant · Laâyoune</div>
+      <h1 data-i18n="heroTitle">Savourez chaque instant, <span>une bouchée à la fois.</span></h1>
+      <p data-i18n="heroText">Une invitation à découvrir une expérience culinaire chaleureuse, dans un cadre élégant où chaque détail compte.</p>
+      <div class="hero-buttons"><a class="btn" href="#reservation" data-i18n="bookTable">Réserver une table</a><a class="btn outline" href="#menu" data-i18n="discoverMenu">Découvrir la carte</a></div>
+    </div></div>
+    <div class="scroll-note" data-i18n="scroll">Défiler pour découvrir</div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-image"><img src="assets/madone-reference-02.webp" alt="Illustration d'une expérience de commande numérique"></div>
+      <div class="about-copy"><div class="eyebrow" data-i18n="aboutEyebrow">Bienvenue chez La Madone</div>
+        <h2 data-i18n="aboutTitle">Le plaisir de bien recevoir.</h2>
+        <p data-i18n="aboutText">La Madone vous accueille dans un univers pensé autour du goût, du partage et du plaisir de se retrouver. Découvrez notre établissement, explorez la carte et préparez votre prochaine visite.</p>
+        <p data-i18n="aboutText2">Notre ambition : vous offrir une expérience simple et agréable, depuis la découverte du restaurant jusqu'à votre venue.</p>
+        <div class="signature">La Madone</div>
       </div>
     </div>
   </section>
 
-  <section id="contexte">
+  <section class="dark-section" id="why">
     <div class="wrap">
-      <div class="section-head">
-        <div><div class="eyebrow">01 / Contexte</div><h2>Le besoin métier</h2></div>
-        <div><p class="section-intro">Dans la restauration, le site web peut devenir un point d'entrée pratique : il présente l'établissement, rend le menu consultable et guide le visiteur vers les moyens de contact ou de réservation.</p></div>
-      </div>
-      <div class="grid2">
-        <article class="card">
-          <h3>Enjeux ciblés</h3>
-          <ul class="problem-list">
-            <li>Présenter l'établissement dans un espace numérique cohérent.</li>
-            <li>Rendre le menu et les informations faciles à consulter.</li>
-            <li>Accueillir une clientèle aux préférences linguistiques variées.</li>
-            <li>Rendre le parcours de demande de réservation plus clair.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Objectif du projet</h3>
-          <p>Créer une vitrine digitale élégante et responsive qui rassemble les informations essentielles du restaurant et prépare l'intégration progressive de services numériques complémentaires.</p>
-          <div class="language-tags"><span class="tag">Français</span><span class="tag">English</span><span class="tag">العربية</span><span class="tag">Darija</span></div>
-        </article>
-      </div>
-      <div class="notice">Les enjeux ci-dessus décrivent les besoins auxquels la solution cherche à répondre. Ils ne constituent pas un audit confirmé de l'organisation interne du restaurant.</div>
-    </div>
-  </section>
-
-  <section id="solution">
-    <div class="wrap">
-      <div class="section-head">
-        <div><div class="eyebrow">02 / Solution</div><h2>Une plateforme pensée pour le client</h2></div>
-        <p class="section-intro">Le concept combine une direction artistique premium, une navigation simple et une structure organisée autour des principaux points de contact entre le restaurant et ses visiteurs.</p>
-      </div>
+      <div class="section-top"><div><div class="eyebrow" data-i18n="whyEyebrow">L'expérience La Madone</div><h2 data-i18n="whyTitle">Chaque détail a son importance.</h2></div><p class="intro" data-i18n="whyIntro">Une expérience accueillante, une présentation soignée et des informations accessibles pour préparer votre visite en toute simplicité.</p></div>
       <div class="feature-grid">
-        <article class="feature"><div class="num">01 — VITRINE</div><h3>Présentation</h3><p>Accueil immersif, histoire du restaurant, mise en avant de l'ambiance et des services.</p></article>
-        <article class="feature"><div class="num">02 — MENU</div><h3>Carte numérique</h3><p>Catégories de plats, descriptions et prix consultables depuis le site, sous réserve de validation par le restaurant.</p></article>
-        <article class="feature"><div class="num">03 — GALERIE</div><h3>Univers visuel</h3><p>Espace destiné aux photos des plats, des espaces et de l'expérience proposée.</p></article>
-        <article class="feature"><div class="num">04 — CONTACT</div><h3>Réservation</h3><p>Formulaire de demande conçu pour recueillir les informations utiles à une réservation.</p></article>
-        <article class="feature"><div class="num">05 — LANGUES</div><h3>Accessibilité</h3><p>Choix de langue entre français, anglais, arabe et darija, avec prise en charge de l'affichage RTL.</p></article>
-        <article class="feature"><div class="num">06 — ÉVOLUTION</div><h3>Gestion digitale</h3><p>Prévisualisation d'un espace de gestion pouvant évoluer vers un outil connecté après développement du backend.</p></article>
+        <article class="feature"><div class="icon">✧</div><h3 data-i18n="feature1Title">Un cadre élégant</h3><p data-i18n="feature1Text">Un univers visuel raffiné et une atmosphère pensée pour le plaisir de partager un bon moment.</p></article>
+        <article class="feature"><div class="icon">⌘</div><h3 data-i18n="feature2Title">Une carte à découvrir</h3><p data-i18n="feature2Text">Retrouvez les informations sur les plats et les catégories de la carte depuis votre téléphone.</p></article>
+        <article class="feature"><div class="icon">♡</div><h3 data-i18n="feature3Title">Un accueil accessible</h3><p data-i18n="feature3Text">Choisissez votre langue et parcourez le site en français, anglais, arabe ou darija.</p></article>
       </div>
     </div>
   </section>
 
-  <section id="valeur">
-    <div class="wrap">
-      <div class="section-head">
-        <div><div class="eyebrow">03 / Valeur commerciale</div><h2>De la présence web à l'utilité métier</h2></div>
-        <p class="section-intro">La valeur recherchée est de simplifier l'accès à l'information et de proposer un parcours numérique cohérent. Les résultats commerciaux devront être mesurés après mise en production.</p>
-      </div>
-      <div class="card">
-        <table class="value-table">
-          <thead><tr><th>Besoin ciblé</th><th>Réponse proposée</th><th>Bénéfice attendu</th></tr></thead>
-          <tbody>
-            <tr><td>Présence en ligne</td><td>Site vitrine professionnel</td><td>Une présentation centralisée et accessible.</td></tr>
-            <tr><td>Découverte de la carte</td><td>Menu numérique</td><td>Une consultation plus pratique sur mobile.</td></tr>
-            <tr><td>Clientèle multilingue</td><td>Interface en quatre langues</td><td>Une expérience plus accessible à différents visiteurs.</td></tr>
-            <tr><td>Demandes de réservation</td><td>Formulaire de contact</td><td>Un parcours de demande mieux structuré.</td></tr>
-            <tr><td>Évolution des opérations</td><td>Base pour un espace d'administration</td><td>Une possibilité d'ajouter des outils connectés par étapes.</td></tr>
-          </tbody>
-        </table>
+  <section id="menu">
+    <div class="wrap menu-panel">
+      <div class="menu-photo"><img src="assets/madone-reference-04.webp" alt="Présentation visuelle d'un service de restauration"></div>
+      <div class="menu-copy"><div class="eyebrow" data-i18n="menuEyebrow">À table</div><h2 data-i18n="menuTitle">Découvrez notre univers gourmand.</h2>
+        <p data-i18n="menuText">La carte et les spécialités de La Madone seront présentées ici avec leurs descriptions et leurs prix officiels, dès validation par l'établissement.</p>
+        <div class="menu-note" data-i18n="menuNote">Carte détaillée et tarifs : à confirmer avec le restaurant.</div>
+        <a class="btn" href="#reservation" data-i18n="bookTable">Réserver une table</a>
       </div>
     </div>
   </section>
 
-  <section id="realisation">
+  <section class="dark-section" id="digital">
     <div class="wrap">
-      <div class="section-head">
-        <div><div class="eyebrow">04 / Transparence technique</div><h2>Ce qui est prêt et ce qui reste à connecter</h2></div>
-        <p class="section-intro">Cette étude de cas présente un prototype de démonstration. Elle distingue volontairement les éléments visibles de l'interface et les fonctionnalités qui nécessitent encore une intégration technique.</p>
-      </div>
-      <div class="status">
-        <article class="card">
-          <h3 class="done">Présent dans le prototype</h3>
-          <ul class="feature-list">
-            <li>Structure et interface de présentation du site.</li>
-            <li>Direction visuelle sombre et dorée.</li>
-            <li>Navigation et contenu multilingues principaux.</li>
-            <li>Sections menu, galerie, services et réservation.</li>
-            <li>Prévisualisation visuelle de l'administration.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3 class="todo">À développer avant exploitation</h3>
-          <ul class="feature-list">
-            <li>Backend, base de données et authentification sécurisée.</li>
-            <li>Envoi réel et suivi des demandes de réservation.</li>
-            <li>Connexion du numéro WhatsApp officiel.</li>
-            <li>Gestion réelle des commandes et des stocks.</li>
-            <li>Paiement en ligne, si souhaité par le client.</li>
-            <li>Validation du menu, des prix et des médias.</li>
-          </ul>
-        </article>
-      </div>
-      <div class="notice">Aucun chiffre de fréquentation, chiffre d'affaires, taux de conversion ou témoignage client n'est revendiqué ici. Ces indicateurs ne pourront être ajoutés qu'à partir de données réelles après lancement.</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <div><div class="eyebrow">05 / Démarche</div><h2>Une méthode réutilisable</h2></div>
-        <p class="section-intro">Le projet peut servir de base à une démarche structurée pour accompagner d'autres établissements dans leur transformation numérique.</p>
-      </div>
-      <div class="steps">
-        <article class="step"><h3>Comprendre</h3><p>Échanger avec l'entreprise, identifier ses priorités, ses clients et ses processus actuels.</p></article>
-        <article class="step"><h3>Concevoir</h3><p>Définir le parcours utilisateur, les fonctionnalités, le contenu et l'identité visuelle.</p></article>
-        <article class="step"><h3>Déployer</h3><p>Développer, tester, connecter les services nécessaires, former le client et assurer le suivi.</p></article>
+      <div class="section-top"><div><div class="eyebrow" data-i18n="servicesEyebrow">Services numériques</div><h2 data-i18n="servicesTitle">Un parcours simple, sur tous vos écrans.</h2></div><p class="intro" data-i18n="servicesIntro">Consultez les exemples d'interfaces illustrant les possibilités de commande et d'organisation d'un service de restauration.</p></div>
+      <div class="order-grid">
+        <article class="order-card"><img src="assets/madone-reference-05.webp" alt="Exemple d'interface de commande sur mobile"><div><h3 data-i18n="order1Title">Commande en ligne</h3><p data-i18n="order1Text">Une expérience de commande mobile à envisager selon les besoins du restaurant.</p></div></article>
+        <article class="order-card"><img src="assets/madone-reference-07.webp" alt="Exemple de menu numérique"><div><h3 data-i18n="order2Title">Menu numérique</h3><p data-i18n="order2Text">Une présentation visuelle de la carte et des produits sur téléphone.</p></div></article>
+        <article class="order-card"><img src="assets/madone-reference-09.webp" alt="Exemple de gestion de réservations"><div><h3 data-i18n="order3Title">Gestion des réservations</h3><p data-i18n="order3Text">Une piste d'évolution vers un outil de suivi des réservations et des tables.</p></div></article>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section class="reservation" id="reservation">
+    <div class="wrap reserve-grid">
+      <div class="reserve-copy"><div class="eyebrow" data-i18n="reserveEyebrow">Votre prochaine visite</div><h2 data-i18n="reserveTitle">Réservez votre moment.</h2><p data-i18n="reserveText">Indiquez vos informations et vos préférences. Le formulaire ci-contre est une démonstration de parcours : il devra être connecté au système de réservation officiel avant de recevoir de vraies demandes.</p></div>
+      <form id="bookingForm">
+        <div class="field"><label for="name" data-i18n="labelName">Nom complet</label><input id="name" name="name" required placeholder="Votre nom"></div>
+        <div class="field"><label for="phone" data-i18n="labelPhone">Téléphone</label><input id="phone" name="phone" required type="tel" placeholder="+212 ..."></div>
+        <div class="field"><label for="date" data-i18n="labelDate">Date souhaitée</label><input id="date" name="date" required type="date"></div>
+        <div class="field"><label for="time" data-i18n="labelTime">Heure souhaitée</label><input id="time" name="time" required type="time"></div>
+        <div class="field"><label for="guests" data-i18n="labelGuests">Nombre de personnes</label><select id="guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+        <div class="field"><label for="occasion" data-i18n="labelOccasion">Occasion (facultatif)</label><input id="occasion" name="occasion" placeholder="..."></div>
+        <div class="field full"><label for="message" data-i18n="labelMessage">Message complémentaire</label><textarea id="message" name="message" placeholder="..."></textarea></div>
+        <button class="btn" type="submit" data-i18n="sendRequest">Préparer ma demande</button>
+        <p class="form-message" id="formMessage" role="status" data-i18n="formDemo">Démonstration uniquement : aucune réservation n'a été envoyée. Le formulaire doit être relié au restaurant.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="gallery">
     <div class="wrap">
-      <div class="cta">
-        <div>
-          <div class="eyebrow">Votre entreprise, votre prochain projet</div>
-          <h2>Construisons une solution digitale utile.</h2>
-          <p>Vous représentez un restaurant, un hôtel ou une entreprise qui souhaite améliorer sa présence en ligne ou simplifier certains processus ? Échangeons sur vos besoins et les solutions adaptées.</p>
-          <p><strong>Emmanuel Haba</strong><br>Développement web · Intelligence artificielle · Solutions digitales</p>
-        </div>
-        <a class="btn" href="mailto:VOTRE-EMAIL@EXEMPLE.COM?subject=Projet%20de%20solution%20digitale">Me contacter</a>
+      <div class="section-top"><div><div class="eyebrow" data-i18n="galleryEyebrow">En images</div><h2 data-i18n="galleryTitle">L'expérience en quelques aperçus.</h2></div><p class="intro" data-i18n="galleryIntro">Visuels de référence fournis pour orienter le design et les fonctionnalités du projet. Ils pourront être remplacés par les photographies officielles de La Madone.</p></div>
+      <div class="gallery">
+        <figure><img src="assets/madone-reference-03.webp" alt="Exemple d'interface de gestion de restaurant"><figcaption data-i18n="gallery1">Organisation du service</figcaption></figure>
+        <figure><img src="assets/madone-reference-06.webp" alt="Exemple de logiciel de réservation"><figcaption data-i18n="gallery2">Suivi des réservations</figcaption></figure>
+        <figure><img src="assets/madone-reference-08.webp" alt="Exemple de commande mobile"><figcaption data-i18n="gallery3">Commande mobile</figcaption></figure>
+        <figure><img src="assets/madone-reference-10.webp" alt="Exemple de gestion de restaurant"><figcaption data-i18n="gallery4">Outils de gestion</figcaption></figure>
       </div>
     </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner"><div><div class="eyebrow" data-i18n="contactEyebrow">La Madone · Laâyoune</div><h2 data-i18n="contactTitle">Au plaisir de vous accueillir.</h2><p data-i18n="contactText">Pour les coordonnées, les horaires et les moyens de réservation officiels, veuillez vous référer aux informations communiquées directement par le restaurant.</p></div><a class="btn" href="#reservation" data-i18n="bookTable">Réserver une table</a></div>
   </section>
 </main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> La Madone</span><span data-i18n="footerNote">Site de présentation — informations à valider par l'établissement.</span></div></footer>
 
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Emmanuel Haba — Étude de cas La Madone</span><span>Prototype de démonstration · Informations à valider avec le client</span></div></footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+const translations = {
+fr:{
+navHome:"Accueil",navAbout:"À propos",navWhy:"Pourquoi nous choisir",navBook:"Réservation",viewMenu:"Voir la carte",
+heroEyebrow:"Restaurant · Laâyoune",heroTitle:'Savourez chaque instant, <span>une bouchée à la fois.</span>',heroText:"Une invitation à découvrir une expérience culinaire chaleureuse, dans un cadre élégant où chaque détail compte.",bookTable:"Réserver une table",discoverMenu:"Découvrir la carte",scroll:"Défiler pour découvrir",
+aboutEyebrow:"Bienvenue chez La Madone",aboutTitle:"Le plaisir de bien recevoir.",aboutText:"La Madone vous accueille dans un univers pensé autour du goût, du partage et du plaisir de se retrouver. Découvrez notre établissement, explorez la carte et préparez votre prochaine visite.",aboutText2:"Notre ambition : vous offrir une expérience simple et agréable, depuis la découverte du restaurant jusqu'à votre venue.",
+whyEyebrow:"L'expérience La Madone",whyTitle:"Chaque détail a son importance.",whyIntro:"Une expérience accueillante, une présentation soignée et des informations accessibles pour préparer votre visite en toute simplicité.",
+feature1Title:"Un cadre élégant",feature1Text:"Un univers visuel raffiné et une atmosphère pensée pour le plaisir de partager un bon moment.",feature2Title:"Une carte à découvrir",feature2Text:"Retrouvez les informations sur les plats et les catégories de la carte depuis votre téléphone.",feature3Title:"Un accueil accessible",feature3Text:"Choisissez votre langue et parcourez le site en français, anglais, arabe ou darija.",
+menuEyebrow:"À table",menuTitle:"Découvrez notre univers gourmand.",menuText:"La carte et les spécialités de La Madone seront présentées ici avec leurs descriptions et leurs prix officiels, dès validation par l'établissement.",menuNote:"Carte détaillée et tarifs : à confirmer avec le restaurant.",
+servicesEyebrow:"Services numériques",servicesTitle:"Un parcours simple, sur tous vos écrans.",servicesIntro:"Consultez les exemples d'interfaces illustrant les possibilités de commande et d'organisation d'un service de restauration.",order1Title:"Commande en ligne",order1Text:"Une expérience de commande mobile à envisager selon les besoins du restaurant.",order2Title:"Menu numérique",order2Text:"Une présentation visuelle de la carte et des produits sur téléphone.",order3Title:"Gestion des réservations",order3Text:"Une piste d'évolution vers un outil de suivi des réservations et des tables.",
+reserveEyebrow:"Votre prochaine visite",reserveTitle:"Réservez votre moment.",reserveText:"Indiquez vos informations et vos préférences. Le formulaire ci-contre est une démonstration de parcours : il devra être connecté au système de réservation officiel avant de recevoir de vraies demandes.",labelName:"Nom complet",labelPhone:"Téléphone",labelDate:"Date souhaitée",labelTime:"Heure souhaitée",labelGuests:"Nombre de personnes",labelOccasion:"Occasion (facultatif)",labelMessage:"Message complémentaire",sendRequest:"Préparer ma demande",formDemo:"Démonstration uniquement : aucune réservation n'a été envoyée. Le formulaire doit être relié au restaurant.",
+galleryEyebrow:"En images",galleryTitle:"L'expérience en quelques aperçus.",galleryIntro:"Visuels de référence fournis pour orienter le design et les fonctionnalités du projet. Ils pourront être remplacés par les photographies officielles de La Madone.",gallery1:"Organisation du service",gallery2:"Suivi des réservations",gallery3:"Commande mobile",gallery4:"Outils de gestion",
+contactEyebrow:"La Madone · Laâyoune",contactTitle:"Au plaisir de vous accueillir.",contactText:"Pour les coordonnées, les horaires et les moyens de réservation officiels, veuillez vous référer aux informations communiquées directement par le restaurant.",footerNote:"Site de présentation — informations à valider par l'établissement."
+},
+en:{
+navHome:"Home",navAbout:"About us",navWhy:"Why choose us",navBook:"Reservations",viewMenu:"View menu",
+heroEyebrow:"Restaurant · Laayoune",heroTitle:'Savor every moment, <span>one bite at a time.</span>',heroText:"Discover a welcoming culinary experience in an elegant setting where every detail matters.",bookTable:"Book a table",discoverMenu:"Explore the menu",scroll:"Scroll to discover",
+aboutEyebrow:"Welcome to La Madone",aboutTitle:"The pleasure of warm hospitality.",aboutText:"La Madone welcomes you into a world shaped around taste, sharing and the pleasure of gathering. Discover the restaurant, explore the menu and plan your next visit.",aboutText2:"Our ambition is to make your experience simple and enjoyable, from discovering the restaurant to visiting us.",
+whyEyebrow:"The La Madone experience",whyTitle:"Every detail matters.",whyIntro:"A welcoming experience, thoughtful presentation and accessible information to help you plan your visit with ease.",
+feature1Title:"An elegant setting",feature1Text:"A refined visual identity and an atmosphere designed for sharing a memorable moment.",feature2Title:"A menu to explore",feature2Text:"Find information about dishes and menu categories from your phone.",feature3Title:"A welcoming experience",feature3Text:"Choose your language and browse the site in French, English, Arabic or Moroccan Darija.",
+menuEyebrow:"At the table",menuTitle:"Discover our culinary world.",menuText:"La Madone's menu and specialties will be presented here with descriptions and official prices once approved by the restaurant.",menuNote:"Full menu and prices: to be confirmed with the restaurant.",
+servicesEyebrow:"Digital services",servicesTitle:"A simple experience on every screen.",servicesIntro:"Explore interface examples illustrating online ordering and restaurant service organization.",order1Title:"Online ordering",order1Text:"A mobile ordering experience that can be considered according to the restaurant's needs.",order2Title:"Digital menu",order2Text:"A visual presentation of the menu and products on mobile.",order3Title:"Reservation management",order3Text:"A possible next step towards a reservation and table management tool.",
+reserveEyebrow:"Your next visit",reserveTitle:"Reserve your moment.",reserveText:"Enter your details and preferences. This form is a demonstration only and must be connected to the restaurant's official reservation system before receiving real requests.",labelName:"Full name",labelPhone:"Phone",labelDate:"Preferred date",labelTime:"Preferred time",labelGuests:"Number of guests",labelOccasion:"Occasion (optional)",labelMessage:"Additional message",sendRequest:"Prepare my request",formDemo:"Demo only: no reservation has been sent. The form must be connected to the restaurant.",
+galleryEyebrow:"In pictures",galleryTitle:"A few glimpses of the experience.",galleryIntro:"Reference visuals supplied to guide the design and features of this project. They can be replaced with official La Madone photography.",gallery1:"Service organization",gallery2:"Reservation tracking",gallery3:"Mobile ordering",gallery4:"Management tools",
+contactEyebrow:"La Madone · Laayoune",contactTitle:"We look forward to welcoming you.",contactText:"For official contact details, opening hours and reservation channels, please refer to information provided directly by the restaurant.",footerNote:"Presentation website — details to be confirmed by the restaurant."
+},
+ar:{
+navHome:"الرئيسية",navAbout:"من نحن",navWhy:"لماذا تختارنا",navBook:"الحجز",viewMenu:"عرض القائمة",
+heroEyebrow:"مطعم · العيون",heroTitle:'استمتع بكل لحظة، <span>لقمة بعد لقمة.</span>',heroText:"ندعوك لاكتشاف تجربة طعام دافئة في أجواء أنيقة نهتم فيها بكل التفاصيل.",bookTable:"احجز طاولتك",discoverMenu:"اكتشف القائمة",scroll:"مرر لاكتشاف المزيد",
+aboutEyebrow:"مرحباً بكم في لا مادون",aboutTitle:"متعة الضيافة والترحيب.",aboutText:"تستقبلكم لا مادون في أجواء تجمع بين الذوق والمشاركة ومتعة اللقاء. اكتشفوا المطعم وتصفحوا القائمة واستعدوا لزيارتكم القادمة.",aboutText2:"طموحنا هو تقديم تجربة سهلة وممتعة، من اكتشاف المطعم إلى زيارتكم لنا.",
+whyEyebrow:"تجربة لا مادون",whyTitle:"كل تفصيل له أهميته.",whyIntro:"تجربة ترحيبية، عرض أنيق ومعلومات واضحة تساعدكم على التخطيط لزيارتكم بسهولة.",
+feature1Title:"أجواء أنيقة",feature1Text:"هوية بصرية راقية وأجواء مصممة للاستمتاع بلحظات جميلة.",feature2Title:"قائمة لاكتشافها",feature2Text:"اطلعوا على معلومات الأطباق وأقسام القائمة عبر الهاتف.",feature3Title:"تجربة سهلة",feature3Text:"اختاروا لغتكم وتصفحوا الموقع بالفرنسية أو الإنجليزية أو العربية أو الدارجة.",
+menuEyebrow:"على المائدة",menuTitle:"اكتشفوا عالمنا من النكهات.",menuText:"سيتم عرض قائمة لا مادون وتخصصاتها هنا مع الأوصاف والأسعار الرسمية بعد اعتمادها من طرف المطعم.",menuNote:"القائمة الكاملة والأسعار: يجب تأكيدها مع المطعم.",
+servicesEyebrow:"الخدمات الرقمية",servicesTitle:"تجربة سهلة على جميع الشاشات.",servicesIntro:"اكتشفوا أمثلة لواجهات توضح إمكانيات الطلب وتنظيم خدمات المطعم.",order1Title:"الطلب عبر الإنترنت",order1Text:"تجربة طلب عبر الهاتف يمكن اعتمادها حسب احتياجات المطعم.",order2Title:"قائمة رقمية",order2Text:"عرض مرئي للقائمة والمنتجات على الهاتف.",order3Title:"إدارة الحجوزات",order3Text:"إمكانية تطوير أداة لمتابعة الحجوزات والطاولات.",
+reserveEyebrow:"زيارتكم القادمة",reserveTitle:"احجزوا لحظتكم.",reserveText:"أدخلوا معلوماتكم وتفضيلاتكم. هذا النموذج تجريبي فقط ويجب ربطه بنظام الحجز الرسمي للمطعم قبل استقبال الطلبات الحقيقية.",labelName:"الاسم الكامل",labelPhone:"الهاتف",labelDate:"التاريخ المطلوب",labelTime:"الوقت المطلوب",labelGuests:"عدد الأشخاص",labelOccasion:"المناسبة (اختياري)",labelMessage:"رسالة إضافية",sendRequest:"تحضير الطلب",formDemo:"للتجربة فقط: لم يتم إرسال أي حجز. يجب ربط النموذج بالمطعم.",
+galleryEyebrow:"بالصور",galleryTitle:"لمحات من التجربة.",galleryIntro:"صور مرجعية قُدمت لتوجيه تصميم المشروع وخصائصه. يمكن استبدالها بالصور الرسمية لمطعم لا مادون.",gallery1:"تنظيم الخدمة",gallery2:"متابعة الحجوزات",gallery3:"الطلب عبر الهاتف",gallery4:"أدوات الإدارة",
+contactEyebrow:"لا مادون · العيون",contactTitle:"يسعدنا استقبالكم.",contactText:"للحصول على معلومات الاتصال الرسمية وساعات العمل وطرق الحجز، يرجى الرجوع إلى المعلومات التي يقدمها المطعم مباشرة.",footerNote:"موقع تعريفي — يجب تأكيد المعلومات من طرف المطعم."
+},
+darija:{
+navHome:"الرئيسية",navAbout:"شكون حنا",navWhy:"علاش تختارنا",navBook:"الحجز",viewMenu:"شوف المينيو",
+heroEyebrow:"مطعم · العيون",heroTitle:'عيش كل لحظة، <span>بنة من بعد بنّة.</span>',heroText:"مرحبا بيك تكتاشف تجربة ديال الماكلة والضيافة فجو أنيق، وكل تفصيلة عندها القيمة ديالها.",bookTable:"حجز طابلة",discoverMenu:"شوف المينيو",scroll:"هبط باش تكتاشف",
+aboutEyebrow:"مرحبا بيكم ف لا مادون",aboutTitle:"الضيافة من القلب.",aboutText:"لا مادون كتستقبلكم فجو كيجمع بين الذوق والمشاركة وفرحة اللقاء. تكتاشفو المطعم، شوفو المينيو ووجدو الزيارة الجاية ديالكم.",aboutText2:"الهدف ديالنا هو تكون التجربة سهلة وممتعة، من أول مرة كتكتاشفو فيها المطعم حتى تجيو تزورونا.",
+whyEyebrow:"تجربة لا مادون",whyTitle:"كل تفصيلة كتفرق.",whyIntro:"استقبال زوين، تقديم أنيق ومعلومات واضحة باش توجد الزيارة ديالك بكل سهولة.",
+feature1Title:"جو أنيق",feature1Text:"ستايل راقي وجو مناسب باش دوزو وقت زوين مع الناس اللي كتحبو.",feature2Title:"مينيو تكتاشفو",feature2Text:"تقدرو تشوفو معلومات على الأطباق وأقسام المينيو من التليفون.",feature3Title:"تجربة سهلة",feature3Text:"اختار اللغة اللي مناسبة ليك: الفرنسية، الإنجليزية، العربية ولا الدارجة.",
+menuEyebrow:"بالصحة والراحة",menuTitle:"اكتاشف عالم النكهات ديالنا.",menuText:"المينيو والتخصصات ديال لا مادون غادي يتحطو هنا مع الوصف والثمن الرسمي من بعد ما يصادق عليهم المطعم.",menuNote:"المينيو والثمن: خاص التأكيد مع المطعم.",
+servicesEyebrow:"الخدمات الرقمية",servicesTitle:"تجربة سهلة فكل الشاشات.",servicesIntro:"شوفو أمثلة ديال الواجهات اللي كتبرز إمكانيات الطلب وتنظيم خدمة المطعم.",order1Title:"الطلب أونلاين",order1Text:"تجربة ديال الطلب بالتليفون ممكن تتطور على حساب احتياجات المطعم.",order2Title:"مينيو رقمي",order2Text:"عرض ديال المينيو والمنتجات فالتليفون بطريقة واضحة.",order3Title:"تنظيم الحجوزات",order3Text:"إمكانية تطوير أداة لتتبع الحجوزات والطابلات.",
+reserveEyebrow:"الزيارة الجاية",reserveTitle:"حجز وقت زوين ليك.",reserveText:"دخل المعلومات والتفضيلات ديالك. هاد الفورم غير للتجربة، وخاصو يتربط بنظام الحجز الرسمي ديال المطعم قبل ما يستقبل طلبات حقيقية.",labelName:"الاسم الكامل",labelPhone:"التليفون",labelDate:"النهار اللي بغيتي",labelTime:"الوقت اللي بغيتي",labelGuests:"شحال من شخص",labelOccasion:"المناسبة (اختياري)",labelMessage:"رسالة إضافية",sendRequest:"وجد الطلب ديالي",formDemo:"غير تجربة: ما تصيفط حتى حجز. خاص الفورم يتربط بالمطعم.",
+galleryEyebrow:"بالصور",galleryTitle:"شوية من أجواء التجربة.",galleryIntro:"هاد الصور مرجعية باش تعاون فاختيار التصميم والخدمات. ممكن نعوضوها بالتصاور الرسمية ديال لا مادون.",gallery1:"تنظيم الخدمة",gallery2:"تتبع الحجوزات",gallery3:"الطلب بالتليفون",gallery4:"أدوات التسيير",
+contactEyebrow:"لا مادون · العيون",contactTitle:"مرحبا بيكم عندنا.",contactText:"بالنسبة لمعلومات الاتصال الرسمية، أوقات العمل وطرق الحجز، المرجو الاعتماد على المعلومات اللي كيأكدها المطعم مباشرة.",footerNote:"موقع تعريفي — خاص المطعم يأكد المعلومات."
+}}
+function setLanguage(lang){
+ const dict=translations[lang]||translations.fr;
+ document.documentElement.lang=lang==="darija"?"ary":lang;
+ document.documentElement.dir=(lang==="ar"||lang==="darija")?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+   const key=el.dataset.i18n;
+   if(dict[key]!==undefined) el.innerHTML=dict[key];
+ });
+ document.getElementById("language").value=lang;
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+document.querySelectorAll(".links a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+document.getElementById("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const message=document.getElementById("formMessage");
+ message.style.display="block";
+ message.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+setLanguage("fr");
+</script>
 </body>
 </html>
