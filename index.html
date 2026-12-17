@@ -1,69 +1,234 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100e0b">
-<title>La Madone — Restaurant • Pizzeria • Laâyoune</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<style>
-:root{--gold:#d8ad55;--gold2:#f3d48a;--ink:#100e0b;--cream:#f5efe4;--muted:#bcb3a4;--wine:#581d27;--line:#ffffff20}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-.loader{position:fixed;inset:0;background:#090807;z-index:10000;display:grid;place-items:center;transition:opacity 1s,visibility 1s}.loader.hide{opacity:0;visibility:hidden}.loader-inner{text-align:center}.loader-logo{width:100px;height:100px;object-fit:contain;filter:drop-shadow(0 0 20px #d8ad5580);animation:float 2s ease-in-out infinite}.loader h2{font:italic 38px 'Playfair Display';color:var(--gold2);letter-spacing:.08em;margin:16px 0 8px}.loader small{letter-spacing:.3em;color:#c7bba6}.loadline{width:190px;height:2px;background:#ffffff20;margin:25px auto;overflow:hidden}.loadline i{display:block;height:100%;width:0;background:var(--gold);animation:load 2s ease forwards}
-header{position:fixed;z-index:100;top:0;left:0;right:0;padding:15px 5vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#090807d9,transparent);transition:.4s}header.scrolled{background:#100e0bf2;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font:italic 25px 'Playfair Display';color:var(--gold2)}.brand img{width:42px;height:42px;object-fit:contain}.nav{display:flex;align-items:center;gap:25px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}.nav a{color:#eee5d6;transition:.25s}.nav a:hover{color:var(--gold2)}.nav-cta,.gold-btn{background:linear-gradient(110deg,#a9782c,#f1d48a,#b88739);color:#17110a!important;padding:12px 19px;border-radius:2px;font-weight:700;letter-spacing:.08em;border:0;cursor:pointer}.lang{background:transparent;color:var(--gold2);border:1px solid #d8ad5570;padding:8px}
-.hero{min-height:100svh;display:flex;align-items:center;position:relative;isolation:isolate;background:#15110d;overflow:hidden}.hero-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#080706ed 0%,#080706a8 48%,#08070635 100%),url('assets/restaurant-night.jpeg') center 48%/cover;transform:scale(1.08);animation:slowzoom 18s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100e0b 0%,transparent 34%,#100e0b40 100%)}.hero-content{padding:150px 8vw 100px;max-width:850px}.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:.32em;font-size:11px;display:flex;align-items:center;gap:14px}.eyebrow:before{content:"";width:45px;height:1px;background:var(--gold)}h1,h2,h3{font-family:'Playfair Display',serif}h1{font-size:clamp(54px,8vw,108px);line-height:.98;font-weight:500;margin:25px 0;color:#fff3df}h1 em{color:var(--gold2);font-weight:500}.hero p{max-width:520px;color:#e4d9c7;line-height:1.8;font-size:16px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.outline-btn{padding:13px 20px;border:1px solid #e2c17b;color:#f3dfb8;letter-spacing:.08em;font-size:12px}.hero-stamp{position:absolute;right:7vw;bottom:12vh;border:1px solid #d8ad5570;border-radius:50%;width:135px;height:135px;display:grid;place-items:center;text-align:center;color:var(--gold2);font:italic 17px 'Playfair Display';transform:rotate(-12deg);animation:orbit 20s linear infinite}
-section{padding:105px 7vw}.section-head{text-align:center;margin:0 auto 48px;max-width:720px}.section-head .eyebrow{justify-content:center}.section-head h2{font-size:clamp(36px,5vw,60px);font-weight:500;margin:16px 0}.section-head p{color:var(--muted);line-height:1.8}.story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story-photo{position:relative;min-height:520px}.story-photo img{position:absolute;width:75%;height:78%;object-fit:cover;box-shadow:0 25px 60px #0008}.story-photo img:first-child{left:0;top:0}.story-photo img:last-child{right:0;bottom:0;border:8px solid var(--ink)}.story-copy h2{font-size:clamp(38px,5vw,62px);font-weight:500}.story-copy p{color:var(--muted);line-height:1.9}.gold-rule{height:1px;width:80px;background:var(--gold);margin:24px 0}
-.menu-section{background:#17130f}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.menu-card{position:relative;min-height:310px;overflow:hidden;border:1px solid #d8ad5535;cursor:pointer}.menu-card img{width:100%;height:100%;min-height:310px;object-fit:cover;position:absolute;inset:0;transition:transform .8s}.menu-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080706e8,transparent 75%)}.menu-card:hover img{transform:scale(1.09)}.menu-card .label{position:absolute;z-index:2;left:22px;bottom:22px}.menu-card h3{font-size:29px;margin:0 0 5px;color:var(--gold2)}.menu-card span{font-size:11px;letter-spacing:.18em;text-transform:uppercase}.menu-note{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
-.menu-list{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:45px}.menu-group{padding:25px;border:1px solid #d8ad5530;background:#0e0c0a}.menu-group h3{color:var(--gold2);font-size:25px;margin:0 0 18px}.dish-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #ffffff25;color:#e9dfd0;font-size:14px}.dish-row b{color:var(--gold2);white-space:nowrap}.poster-link{display:inline-block;margin:28px auto 0;color:var(--gold2);border-bottom:1px solid var(--gold);padding-bottom:6px}
-.services{background:linear-gradient(130deg,#241811,#100e0b 60%)}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.service{border:1px solid #d8ad5540;padding:28px 22px;min-height:210px;background:#ffffff05;transition:.35s}.service:hover{transform:translateY(-9px);background:#d8ad5510;border-color:var(--gold)}.service .num{color:var(--gold);font-size:12px;letter-spacing:.2em}.service h3{font-size:24px;color:#f4dfb6}.service p{font-size:13px;line-height:1.7;color:var(--muted)}
-.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:12px}.gallery img{width:100%;height:100%;object-fit:cover;filter:brightness(.83);transition:.7s}.gallery img:hover{filter:brightness(1.1);transform:scale(1.025)}.gallery .tall{grid-row:span 2}
-.route{background:#14110d}.route-box{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid #d8ad5540;min-height:440px}.route-copy{padding:40px}.route-copy h2{font-size:42px;font-weight:500}.route-copy p{color:var(--muted);line-height:1.8}.route-form{display:grid;gap:12px;margin-top:24px}.route-form label{font-size:11px;color:var(--gold2);letter-spacing:.12em;text-transform:uppercase}.route-form select,.route-form input{width:100%;padding:13px;background:#090807;color:#f7ead4;border:1px solid #8b6a36}.route-visual{position:relative;overflow:hidden;min-height:440px;background:radial-gradient(ellipse at center,#42301d,#17120e 68%)}.route-visual:before{content:"";position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#d8ad5520 1px,transparent 1px),linear-gradient(90deg,#d8ad5520 1px,transparent 1px);background-size:40px 40px;transform:perspective(400px) rotateX(20deg) scale(1.3)}.map-label{position:absolute;color:#c9b48e;font-size:11px;letter-spacing:.12em}.map-label.air{top:15%;left:12%}.map-label.city{top:25%;right:12%}.map-label.dest{bottom:15%;right:18%;color:var(--gold2);font-weight:bold}.route-line{position:absolute;left:16%;top:25%;width:68%;height:55%;border:2px dashed #d8ad55;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(12deg);filter:drop-shadow(0 0 8px #d8ad55)}.route-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 8px #d8ad5525;animation:pulse 1.7s infinite}.route-dot.start{left:16%;top:24%}.route-dot.end{right:21%;bottom:17%}.route-car{position:absolute;left:17%;top:24%;font-size:26px;animation:drive 5s ease-in-out infinite alternate}.route-caption{position:absolute;left:20px;bottom:18px;color:#e9d7b1;font-size:11px}
-.reservation{background:#211811}.reservation-wrap{max-width:850px;margin:auto;background:#100e0b;padding:42px;border:1px solid #d8ad5555}.reservation-wrap h2{text-align:center;font-size:42px;font-weight:500}.reservation-wrap p{text-align:center;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:14px;background:#1c1813;border:1px solid #5c4729;color:#fff}.form-grid textarea{grid-column:span 2;min-height:100px}.form-grid button{grid-column:span 2}.admin{background:#0c0b09}.admin-panel{border:1px solid #d8ad5540;padding:30px;background:linear-gradient(135deg,#20180f,#0c0b09)}.admin-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{padding:22px;background:#ffffff08;border:1px solid #ffffff15}.metric strong{display:block;font:36px 'Playfair Display';color:var(--gold2)}.metric span{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.admin-note{font-size:12px;color:var(--muted);margin-top:18px}
-footer{padding:55px 7vw;background:#080706;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;color:var(--muted);font-size:13px}footer strong{font:italic 30px 'Playfair Display';color:var(--gold2)}
-.reveal{opacity:0;transform:translateY(35px);filter:blur(3px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}.reveal.visible{opacity:1;transform:none;filter:none}
-@keyframes load{to{width:100%}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes slowzoom{to{transform:scale(1.18)}}@keyframes orbit{to{transform:rotate(348deg)}}@keyframes pulse{50%{box-shadow:0 0 0 15px #d8ad550a}}@keyframes drive{to{left:78%;top:74%}}
-@media(max-width:850px){.nav{gap:10px}.nav a:not(.nav-cta){display:none}.story,.route-box{grid-template-columns:1fr}.story-photo{min-height:400px}.menu-grid{grid-template-columns:repeat(2,1fr)}.service-grid{grid-template-columns:repeat(2,1fr)}.route-visual{min-height:330px}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 190px 190px}.gallery .tall{grid-row:span 2}}
-@media(max-width:560px){header{padding:12px 5vw}.brand{font-size:20px}.brand img{width:34px;height:34px}.nav-cta{padding:10px 11px;font-size:10px}.hero-content{padding:130px 7vw 90px}h1{font-size:58px}.hero-stamp{width:95px;height:95px;font-size:13px;right:5vw;bottom:5vh}section{padding:75px 6vw}.menu-grid,.menu-list{grid-template-columns:1fr}.menu-card{min-height:260px}.menu-card img{min-height:260px}.service-grid{grid-template-columns:1fr 1fr}.service{padding:20px 14px}.gallery{grid-template-rows:145px 145px 145px}.reservation-wrap{padding:25px 18px}.form-grid{grid-template-columns:1fr}.form-grid textarea,.form-grid button{grid-column:span 1}.admin-cards{grid-template-columns:1fr}.story-photo{min-height:340px}}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Étude de cas commerciale du projet La Madone : une plateforme web multilingue pensée pour valoriser un restaurant à Laâyoune.">
+  <meta name="theme-color" content="#10100f">
+  <title>La Madone — Étude de cas | Emmanuel Haba</title>
+  <style>
+    :root{
+      --bg:#10100f;--panel:#191917;--panel2:#20201d;--gold:#c9a86a;
+      --gold2:#ead5a6;--text:#f4f0e8;--muted:#b9b2a5;--line:rgba(234,213,166,.18);
+      --max:1160px;--radius:22px;--shadow:0 24px 70px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(16,16,15,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:Georgia,serif;letter-spacing:.16em;font-size:19px;color:var(--gold2)}
+    .navlinks{display:flex;gap:24px;align-items:center;font-size:13px;color:var(--muted)}
+    .navlinks a:hover{color:var(--gold2)}.pill{border:1px solid var(--gold);padding:10px 16px;border-radius:999px;color:var(--gold2)}
+    .hero{padding:100px 0 76px;position:relative;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-150px;top:-190px;background:radial-gradient(circle,rgba(201,168,106,.16),transparent 68%);pointer-events:none}
+    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700}
+    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.12}
+    h1{font-size:clamp(48px,8vw,88px);max-width:850px;margin:22px 0}
+    h1 em{color:var(--gold2);font-style:normal}
+    .lead{font-size:18px;color:var(--muted);max-width:700px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:999px;background:var(--gold);color:#171510;font-weight:700;font-size:13px;border:1px solid var(--gold)}
+    .btn.secondary{background:transparent;color:var(--gold2)}
+    .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:68px}
+    .meta div{padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02)}
+    .meta small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+    .meta strong{display:block;margin-top:5px;font-size:14px;font-weight:600}
+    section{padding:76px 0;border-top:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;margin-bottom:34px}
+    h2{font-size:clamp(34px,5vw,54px);margin:10px 0}
+    .section-intro{color:var(--muted);max-width:670px;margin:15px 0 0}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .card h3{font-size:25px;margin:0 0 12px}.card p{color:var(--muted);margin:0}
+    .problem-list,.feature-list{padding:0;margin:18px 0 0;list-style:none}
+    .problem-list li,.feature-list li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);color:var(--muted)}
+    .problem-list li:before{content:"— ";color:var(--gold)}
+    .feature-list li:before{content:"✦ ";color:var(--gold)}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px;min-height:190px}
+    .feature .num{font-size:12px;color:var(--gold);letter-spacing:.12em}
+    .feature h3{font-size:23px;margin:14px 0 8px}.feature p{font-size:14px;color:var(--muted);margin:0}
+    .language-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .tag{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-size:12px}
+    .value-table{width:100%;border-collapse:collapse;margin-top:15px}
+    .value-table th,.value-table td{text-align:left;padding:16px;border-bottom:1px solid var(--line);vertical-align:top}
+    .value-table th{color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+    .value-table td{color:var(--muted)}
+    .status{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .status .card{padding:26px}
+    .status h3{font-size:24px}
+    .status .done{color:#b9d6b3}.status .todo{color:var(--gold2)}
+    .notice{border-left:3px solid var(--gold);padding:18px 22px;background:rgba(201,168,106,.08);border-radius:0 14px 14px 0;color:var(--muted);margin-top:20px}
+    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+    .step:before{counter-increment:step;content:"0" counter(step);color:var(--gold);font-size:13px;letter-spacing:.15em}
+    .step h3{font-size:22px;margin:13px 0 8px}.step p{color:var(--muted);font-size:14px;margin:0}
+    .cta{background:linear-gradient(135deg,#242117,#171715);border:1px solid var(--line);border-radius:28px;padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta h2{font-size:clamp(32px,4vw,46px);margin:10px 0}.cta p{color:var(--muted);max-width:610px}
+    footer{padding:30px 0;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+    @media(max-width:800px){.navlinks{display:none}.meta{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:1fr;gap:8px}.feature-grid,.steps{grid-template-columns:1fr 1fr}.cta{display:block}.cta .btn{margin-top:15px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,var(--max))}.hero{padding:72px 0 55px}.meta,.grid2,.feature-grid,.status,.steps{grid-template-columns:1fr}section{padding:58px 0}.card{padding:22px}.value-table th,.value-table td{padding:11px 8px;font-size:13px}.cta{padding:28px}}
+  </style>
+</head>
 <body>
-<div class="loader" id="loader"><div class="loader-inner"><img class="loader-logo" src="assets/logo-la-madone.jpeg" alt="Logo La Madone"><h2>La Madone</h2><small>RESTAURANT · PIZZERIA</small><div class="loadline"><i></i></div></div></div>
-<header id="header"><a class="brand" href="#home"><img src="assets/logo-la-madone.jpeg" alt="">La Madone</a><nav class="nav"><a href="#histoire">Le restaurant</a><a href="#menu">La carte</a><a href="#services">Services</a><a href="#itineraire">Nous trouver</a><a class="nav-cta" href="#reservation">Réserver</a></nav></header>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#accueil">LA MADONE</a>
+    <nav class="navlinks" aria-label="Navigation principale">
+      <a href="#contexte">Contexte</a><a href="#solution">Solution</a><a href="#valeur">Valeur</a><a href="#realisation">Réalisation</a>
+    </nav>
+    <a class="pill" href="#contact">Parlons de votre projet</a>
+  </div>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="hero-bg"></div><div class="hero-content"><div class="eyebrow">Laâyoune · Cuisine marocaine & italienne</div><h1>Une table.<br><em>Mille saveurs.</em></h1><p>Bienvenue à La Madone, restaurant-pizzeria où la cuisine marocaine, italienne et les fruits de mer se rencontrent. Installez-vous, découvrez notre carte et savourez l'instant.</p><div class="hero-actions"><a class="gold-btn" href="#menu">Découvrir la carte</a><a class="outline-btn" href="#reservation">Réserver une table</a></div></div><div class="hero-stamp">BON<br>APPÉTIT<br>✦</div></section>
-<section id="histoire"><div class="story"><div class="story-photo reveal"><img src="assets/restaurant-front.jpeg" alt="Façade du restaurant La Madone"><img src="assets/team-kitchen.jpeg" alt="Équipe de La Madone"></div><div class="story-copy reveal"><div class="eyebrow">Notre maison</div><h2>La passion du goût, le plaisir de recevoir.</h2><div class="gold-rule"></div><p>La Madone vous accueille à Laâyoune autour d'une cuisine généreuse : spécialités marocaines, pizzas, pâtes, viandes et fruits de mer. Une équipe en cuisine, une ambiance conviviale et le plaisir de partager un bon repas.</p><p>Découvrez les lieux à travers nos photos et laissez-vous guider jusqu'à notre porte.</p><a class="poster-link" href="#itineraire">Préparer mon itinéraire →</a></div></div></section>
-<section class="menu-section" id="menu"><div class="section-head reveal"><div class="eyebrow">À découvrir</div><h2>La carte de La Madone</h2><p>Une sélection issue de la carte fournie par le restaurant. Les prix affichés sont ceux de l'affiche transmise.</p></div>
-<div class="menu-grid">
-<div class="menu-card reveal"><img src="assets/pizza.jpeg" alt="Pizza de La Madone"><div class="label"><h3>Pizzas & gratins</h3><span>Le four et la générosité</span></div></div>
-<div class="menu-card reveal"><img src="assets/seafood-rice.jpeg" alt="Riz aux fruits de mer"><div class="label"><h3>Fruits de mer</h3><span>Saveurs de l'océan</span></div></div>
-<div class="menu-card reveal"><img src="assets/seafood-platter.jpeg" alt="Plateau de fruits de mer"><div class="label"><h3>Poissons</h3><span>Fraîcheur et finesse</span></div></div>
-</div>
-<div class="menu-list reveal">
-<div class="menu-group"><h3>Salades</h3><div class="dish-row"><span>Salade Marocaine</span><b>30 DH</b></div><div class="dish-row"><span>Salade Niçoise</span><b>50 DH</b></div><div class="dish-row"><span>Salade Russe</span><b>50 DH</b></div><div class="dish-row"><span>Salade Italienne</span><b>60 DH</b></div><div class="dish-row"><span>Salade Chef</span><b>70 DH</b></div></div>
-<div class="menu-group"><h3>Pizzas</h3><div class="dish-row"><span>Margarita</span><b>60 DH</b></div><div class="dish-row"><span>Poulet</span><b>70 DH</b></div><div class="dish-row"><span>Thon</span><b>70 DH</b></div><div class="dish-row"><span>Fruits de Mer</span><b>70 DH</b></div><div class="dish-row"><span>La Madone</span><b>80 DH</b></div></div>
-<div class="menu-group"><h3>Gratins & pâtes</h3><div class="dish-row"><span>Gratin Dinde / Viande Hachée / Fruits de Mer</span><b>70 DH</b></div><div class="dish-row"><span>Spaghetti Bolognaise</span><b>70 DH</b></div><div class="dish-row"><span>Spaghetti Fruits de Mer</span><b>80 DH</b></div><div class="dish-row"><span>Penne Arrabiata</span><b>70 DH</b></div><div class="dish-row"><span>Penne Poulet</span><b>80 DH</b></div><div class="dish-row"><span>Pasticcio (viande/poulet)</span><b>70 DH</b></div><div class="dish-row"><span>Pasticcio Fruits de Mer</span><b>80 DH</b></div></div>
-<div class="menu-group"><h3>Viandes & burgers</h3><div class="dish-row"><span>Poulet Rôti</span><b>45 DH</b></div><div class="dish-row"><span>Brochettes / Tajine Poulet</span><b>70 DH</b></div><div class="dish-row"><span>Escalope</span><b>80 DH</b></div><div class="dish-row"><span>Entrecôte</span><b>120 DH</b></div><div class="dish-row"><span>Chicken Burger</span><b>30 DH</b></div><div class="dish-row"><span>Cheese Burger</span><b>35 DH</b></div><div class="dish-row"><span>Egg Burger</span><b>40 DH</b></div><div class="dish-row"><span>Big Burger</span><b>45 DH</b></div></div>
-<div class="menu-group"><h3>Poissons & plancha</h3><div class="dish-row"><span>Calamars Frits</span><b>90 DH</b></div><div class="dish-row"><span>Gambas Grillées</span><b>120 DH</b></div><div class="dish-row"><span>Sole Meunière</span><b>100 DH</b></div><div class="dish-row"><span>Friture de Poisson Spéciale</span><b>160 DH</b></div><div class="dish-row"><span>Paella Fruits de Mer</span><b>130 DH</b></div><div class="dish-row"><span>Gambas à la Plancha</span><b>130 DH</b></div><div class="dish-row"><span>Merlans / Calamars à la Plancha</span><b>110 DH</b></div><div class="dish-row"><span>Riz aux Fruits de Mer</span><b>130 DH</b></div></div>
-<div class="menu-group"><h3>Sandwichs, tortillas & tacos</h3><div class="dish-row"><span>Sandwich Dinde / Mixte</span><b>30 DH</b></div><div class="dish-row"><span>Sandwich Fruits de Mer / Viande Hachée</span><b>35 DH</b></div><div class="dish-row"><span>Tortilla Dinde / Thon / Fromage</span><b>35 DH</b></div><div class="dish-row"><span>Tortilla Fruits de Mer</span><b>40 DH</b></div><div class="dish-row"><span>Tacos Dinde</span><b>40 DH</b></div><div class="dish-row"><span>Tacos Mixte</span><b>45 DH</b></div><div class="dish-row"><span>Tacos Cheese</span><b>50 DH</b></div><div class="dish-row"><span>Tacos Maxi</span><b>60 DH</b></div></div>
-<div class="menu-group"><h3>Boissons & jus maison</h3><div class="dish-row"><span>Eau minérale petite / grande</span><b>10 / 15 DH</b></div><div class="dish-row"><span>Sodas</span><b>15 DH</b></div><div class="dish-row"><span>Jus frais</span><b>20 DH</b></div><div class="dish-row"><span>Thé à la menthe / Café</span><b>15 DH</b></div><div class="dish-row"><span>Jus d'Orange / Citron</span><b>20 DH</b></div><div class="dish-row"><span>Jus de Fraise / Mixte</span><b>25 DH</b></div></div></div>
-<p class="menu-note">Carte et tarifs à confirmer avec le restaurant avant publication. Les photos illustrent les plats et ne garantissent pas leur présentation exacte.</p></section>
-<section class="services" id="services"><div class="section-head reveal"><div class="eyebrow">À votre service</div><h2>Une expérience pensée pour vous</h2><p>Retrouvez les informations, préparez votre visite et contactez directement le restaurant.</p></div><div class="service-grid">
-<div class="service reveal"><span class="num">01 / SUR PLACE</span><h3>Accueil & repas</h3><p>Découvrez la salle, l'équipe et profitez de votre repas sur place.</p></div>
-<div class="service reveal"><span class="num">02 / RÉSERVATION</span><h3>Votre table</h3><p>Envoyez une demande avec la date, l'heure et le nombre de personnes.</p></div>
-<div class="service reveal"><span class="num">03 / À EMPORTER</span><h3>Commande à retirer</h3><p>Préparez votre commande et contactez l'équipe pour confirmer.</p></div>
-<div class="service reveal"><span class="num">04 / LIVRAISON</span><h3>À votre adresse</h3><p>Option à activer et zones de livraison à confirmer par le restaurant.</p></div>
-</div></section>
-<section><div class="section-head reveal"><div class="eyebrow">En images</div><h2>Les visages et les lieux</h2><p>Quelques images authentiques transmises pour raconter La Madone.</p></div><div class="gallery">
-<img class="tall reveal" src="assets/entrance.jpeg" alt="Entrée de La Madone"><img class="reveal" src="assets/chefs.jpeg" alt="Équipe en cuisine"><img class="reveal" src="assets/pizza.jpeg" alt="Pizza"><img class="reveal" src="assets/seafood-platter.jpeg" alt="Fruits de mer"><img class="reveal" src="assets/restaurant-front.jpeg" alt="Façade">
-</div></section>
-<section class="route" id="itineraire"><div class="section-head reveal"><div class="eyebrow">Nous trouver</div><h2>Votre chemin vers La Madone</h2><p>Choisissez votre point de départ à Laâyoune. Le calcul exact du trajet et de la distance sera fourni par votre application de navigation.</p></div><div class="route-box reveal"><div class="route-copy"><div class="eyebrow">Préparer le trajet</div><h2>On vous guide jusqu'à notre porte.</h2><p>Depuis l'aéroport ou un quartier de Laâyoune, lancez un itinéraire piéton, en voiture ou en taxi. La carte s'ouvrira avec La Madone comme destination.</p><div class="route-form"><div><label for="origin">Votre point de départ</label><select id="origin"><option value="Aéroport Hassan I, Laâyoune">Aéroport Hassan I</option><option value="Place Dcheira, Laâyoune">Place Dcheira</option><option value="Centre-ville de Laâyoune">Centre-ville</option><option value="Gare routière de Laâyoune">Gare routière</option><option value="Université Ibn Zohr, Laâyoune">Université / EST</option><option value="Saisir mon adresse">Autre quartier / adresse</option></select></div><div id="customOrigin" hidden><label for="custom">Adresse ou quartier</label><input id="custom" placeholder="Saisissez votre point de départ"></div><div><label for="mode">Mode de déplacement</label><select id="mode"><option value="driving">Voiture / taxi</option><option value="walking">À pied</option><option value="bicycling">Vélo</option></select></div><button class="gold-btn" id="routeBtn">Tracer mon itinéraire ↗</button></div></div><div class="route-visual"><span class="map-label air">VOTRE DÉPART</span><span class="map-label city">LAÂYOUNE</span><span class="map-label dest">✦ LA MADONE</span><div class="route-line"></div><span class="route-dot start"></span><span class="route-dot end"></span><span class="route-car">🚕</span><div class="route-caption">Animation illustrative du trajet · itinéraire réel dans Google Maps</div></div></div></section>
-<section class="reservation" id="reservation"><div class="reservation-wrap reveal"><div class="eyebrow" style="justify-content:center">Votre moment</div><h2>Réserver une table</h2><p>Envoyez votre demande. Le restaurant devra confirmer la disponibilité.</p><form class="form-grid" id="booking"><input required name="name" placeholder="Votre nom"><input required name="phone" placeholder="Téléphone / WhatsApp"><input required name="date" type="date"><select name="time"><option>12:00</option><option>13:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select><select name="people"><option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes ou plus</option></select><textarea name="note" placeholder="Une précision ? (facultatif)"></textarea><button class="gold-btn" type="submit">Préparer ma demande</button></form><p id="bookingMsg" style="font-size:12px;margin-top:15px"></p></div></section>
-<section class="admin"><div class="section-head reveal"><div class="eyebrow">Espace professionnel</div><h2>Le pilotage de La Madone</h2><p>Une interface d'administration prévue pour centraliser les opérations quotidiennes.</p></div><div class="admin-panel reveal"><div class="admin-cards"><div class="metric"><strong>01</strong><span>Commandes à suivre</span></div><div class="metric"><strong>02</strong><span>Réservations à confirmer</span></div><div class="metric"><strong>03</strong><span>Stocks & produits</span></div></div><p class="admin-note">Aperçu de la future administration. La gestion réelle des stocks, des commandes, des comptes et des réservations nécessite un backend sécurisé et une base de données ; cette démonstration ne modifie encore aucun stock et n'enregistre aucune commande.</p></div></section>
-</main><footer><div><strong>La Madone</strong><p>Restaurant · Pizzeria · Laâyoune</p></div><div>Une cuisine savoureuse pour tous les goûts.</div><div><a href="#reservation">Réservation</a> · <a href="#itineraire">Itinéraire</a> · <a href="#menu">Carte</a></div></footer>
-<script>
-window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),2100));
-const header=document.getElementById('header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>40));
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const origin=document.getElementById('origin'),custom=document.getElementById('customOrigin');origin.addEventListener('change',()=>custom.hidden=origin.value!=='Saisir mon adresse');
-document.getElementById('routeBtn').addEventListener('click',()=>{let start=origin.value==='Saisir mon adresse'?document.getElementById('custom').value:origin.value;if(!start.trim()){alert('Saisissez votre point de départ.');return}let mode=document.getElementById('mode').value;let url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(start)+'&destination='+encodeURIComponent('Restaurant La Madone, Place Dcheira, Laâyoune, Maroc')+'&travelmode='+mode;window.open(url,'_blank','noopener')});
-document.getElementById('booking').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let msg=`Bonjour La Madone, je souhaite réserver une table.%0A Nom : ${encodeURIComponent(d.name)}%0A Téléphone : ${encodeURIComponent(d.phone)}%0A Date : ${encodeURIComponent(d.date)}%0A Heure : ${encodeURIComponent(d.time)}%0A Personnes : ${encodeURIComponent(d.people)}%0A Note : ${encodeURIComponent(d.note||'Aucune')}`;document.getElementById('bookingMsg').textContent='Votre demande est préparée. Le numéro WhatsApp officiel doit être ajouté pour l’envoi.';});
-</script></body></html>
+  <section class="hero" id="accueil">
+    <div class="wrap">
+      <div class="eyebrow">Étude de cas commerciale · Restauration · Laâyoune</div>
+      <h1>Une expérience restaurant plus <em>visible</em>, plus accessible.</h1>
+      <p class="lead">La Madone est un projet de plateforme web multilingue conçu pour illustrer comment une présence numérique soignée peut aider un établissement de restauration à mieux présenter son univers et ses services.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#solution">Découvrir la solution</a>
+        <a class="btn secondary" href="#realisation">Voir l'état du projet</a>
+      </div>
+      <div class="meta">
+        <div><small>Secteur</small><strong>Restauration</strong></div>
+        <div><small>Localisation</small><strong>Laâyoune, Maroc</strong></div>
+        <div><small>Livrable</small><strong>Prototype web multilingue</strong></div>
+        <div><small>Réalisation</small><strong>Emmanuel Haba</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contexte">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / Contexte</div><h2>Le besoin métier</h2></div>
+        <div><p class="section-intro">Dans la restauration, le site web peut devenir un point d'entrée pratique : il présente l'établissement, rend le menu consultable et guide le visiteur vers les moyens de contact ou de réservation.</p></div>
+      </div>
+      <div class="grid2">
+        <article class="card">
+          <h3>Enjeux ciblés</h3>
+          <ul class="problem-list">
+            <li>Présenter l'établissement dans un espace numérique cohérent.</li>
+            <li>Rendre le menu et les informations faciles à consulter.</li>
+            <li>Accueillir une clientèle aux préférences linguistiques variées.</li>
+            <li>Rendre le parcours de demande de réservation plus clair.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Objectif du projet</h3>
+          <p>Créer une vitrine digitale élégante et responsive qui rassemble les informations essentielles du restaurant et prépare l'intégration progressive de services numériques complémentaires.</p>
+          <div class="language-tags"><span class="tag">Français</span><span class="tag">English</span><span class="tag">العربية</span><span class="tag">Darija</span></div>
+        </article>
+      </div>
+      <div class="notice">Les enjeux ci-dessus décrivent les besoins auxquels la solution cherche à répondre. Ils ne constituent pas un audit confirmé de l'organisation interne du restaurant.</div>
+    </div>
+  </section>
+
+  <section id="solution">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / Solution</div><h2>Une plateforme pensée pour le client</h2></div>
+        <p class="section-intro">Le concept combine une direction artistique premium, une navigation simple et une structure organisée autour des principaux points de contact entre le restaurant et ses visiteurs.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><div class="num">01 — VITRINE</div><h3>Présentation</h3><p>Accueil immersif, histoire du restaurant, mise en avant de l'ambiance et des services.</p></article>
+        <article class="feature"><div class="num">02 — MENU</div><h3>Carte numérique</h3><p>Catégories de plats, descriptions et prix consultables depuis le site, sous réserve de validation par le restaurant.</p></article>
+        <article class="feature"><div class="num">03 — GALERIE</div><h3>Univers visuel</h3><p>Espace destiné aux photos des plats, des espaces et de l'expérience proposée.</p></article>
+        <article class="feature"><div class="num">04 — CONTACT</div><h3>Réservation</h3><p>Formulaire de demande conçu pour recueillir les informations utiles à une réservation.</p></article>
+        <article class="feature"><div class="num">05 — LANGUES</div><h3>Accessibilité</h3><p>Choix de langue entre français, anglais, arabe et darija, avec prise en charge de l'affichage RTL.</p></article>
+        <article class="feature"><div class="num">06 — ÉVOLUTION</div><h3>Gestion digitale</h3><p>Prévisualisation d'un espace de gestion pouvant évoluer vers un outil connecté après développement du backend.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="valeur">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">03 / Valeur commerciale</div><h2>De la présence web à l'utilité métier</h2></div>
+        <p class="section-intro">La valeur recherchée est de simplifier l'accès à l'information et de proposer un parcours numérique cohérent. Les résultats commerciaux devront être mesurés après mise en production.</p>
+      </div>
+      <div class="card">
+        <table class="value-table">
+          <thead><tr><th>Besoin ciblé</th><th>Réponse proposée</th><th>Bénéfice attendu</th></tr></thead>
+          <tbody>
+            <tr><td>Présence en ligne</td><td>Site vitrine professionnel</td><td>Une présentation centralisée et accessible.</td></tr>
+            <tr><td>Découverte de la carte</td><td>Menu numérique</td><td>Une consultation plus pratique sur mobile.</td></tr>
+            <tr><td>Clientèle multilingue</td><td>Interface en quatre langues</td><td>Une expérience plus accessible à différents visiteurs.</td></tr>
+            <tr><td>Demandes de réservation</td><td>Formulaire de contact</td><td>Un parcours de demande mieux structuré.</td></tr>
+            <tr><td>Évolution des opérations</td><td>Base pour un espace d'administration</td><td>Une possibilité d'ajouter des outils connectés par étapes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisation">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">04 / Transparence technique</div><h2>Ce qui est prêt et ce qui reste à connecter</h2></div>
+        <p class="section-intro">Cette étude de cas présente un prototype de démonstration. Elle distingue volontairement les éléments visibles de l'interface et les fonctionnalités qui nécessitent encore une intégration technique.</p>
+      </div>
+      <div class="status">
+        <article class="card">
+          <h3 class="done">Présent dans le prototype</h3>
+          <ul class="feature-list">
+            <li>Structure et interface de présentation du site.</li>
+            <li>Direction visuelle sombre et dorée.</li>
+            <li>Navigation et contenu multilingues principaux.</li>
+            <li>Sections menu, galerie, services et réservation.</li>
+            <li>Prévisualisation visuelle de l'administration.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="todo">À développer avant exploitation</h3>
+          <ul class="feature-list">
+            <li>Backend, base de données et authentification sécurisée.</li>
+            <li>Envoi réel et suivi des demandes de réservation.</li>
+            <li>Connexion du numéro WhatsApp officiel.</li>
+            <li>Gestion réelle des commandes et des stocks.</li>
+            <li>Paiement en ligne, si souhaité par le client.</li>
+            <li>Validation du menu, des prix et des médias.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="notice">Aucun chiffre de fréquentation, chiffre d'affaires, taux de conversion ou témoignage client n'est revendiqué ici. Ces indicateurs ne pourront être ajoutés qu'à partir de données réelles après lancement.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">05 / Démarche</div><h2>Une méthode réutilisable</h2></div>
+        <p class="section-intro">Le projet peut servir de base à une démarche structurée pour accompagner d'autres établissements dans leur transformation numérique.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>Comprendre</h3><p>Échanger avec l'entreprise, identifier ses priorités, ses clients et ses processus actuels.</p></article>
+        <article class="step"><h3>Concevoir</h3><p>Définir le parcours utilisateur, les fonctionnalités, le contenu et l'identité visuelle.</p></article>
+        <article class="step"><h3>Déployer</h3><p>Développer, tester, connecter les services nécessaires, former le client et assurer le suivi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <div class="eyebrow">Votre entreprise, votre prochain projet</div>
+          <h2>Construisons une solution digitale utile.</h2>
+          <p>Vous représentez un restaurant, un hôtel ou une entreprise qui souhaite améliorer sa présence en ligne ou simplifier certains processus ? Échangeons sur vos besoins et les solutions adaptées.</p>
+          <p><strong>Emmanuel Haba</strong><br>Développement web · Intelligence artificielle · Solutions digitales</p>
+        </div>
+        <a class="btn" href="mailto:VOTRE-EMAIL@EXEMPLE.COM?subject=Projet%20de%20solution%20digitale">Me contacter</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> Emmanuel Haba — Étude de cas La Madone</span><span>Prototype de démonstration · Informations à valider avec le client</span></div></footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
