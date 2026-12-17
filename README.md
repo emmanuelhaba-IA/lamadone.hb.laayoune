@@ -1,34 +1,34 @@
-# LA MADONE — Site vitrine multilingue
-
-Site statique HTML/CSS/JavaScript, prêt à publier sur GitHub Pages.
+# La Madone — plateforme commerciale (prototype)
 
 ## Contenu
-- `index.html` : site responsive avec accueil, présentation, avantages, carte, services, réservation et galerie.
-- `assets/` : les 10 visuels fournis, optimisés au format WebP.
+- `index.html` : site responsive, HTML/CSS/JavaScript intégrés.
+- Choix de langue : français, anglais, arabe et darija marocain.
+- Présentation du restaurant, menu filtrable, panier, formulaire de réservation, demande de commande.
+- Réponse d'accusé de réception dans le navigateur et préparation d'un message WhatsApp.
+- Itinéraire Google Maps depuis la position actuelle (avec autorisation) ou depuis des points d'entrée de Laâyoune.
+- Tableau de bord de démonstration : commandes, réservations, valeur des commandes et édition des prix.
 
-## Langues
-- Français (langue par défaut)
-- English
-- العربية
-- Darija marocaine
+## Mise en ligne GitHub Pages
+1. Décompresser le ZIP.
+2. Envoyer `index.html` à la racine du dépôt GitHub.
+3. Dans **Settings → Pages**, choisir **Deploy from a branch**, branche `main`, dossier `/ (root)`.
+4. Ouvrir l'URL fournie par GitHub Pages.
 
-Le sélecteur de langue est dans l'en-tête. L'arabe et la darija activent l'affichage de droite à gauche (RTL).
+## Configuration indispensable avant usage réel
+Dans `index.html`, en haut du JavaScript :
+```js
+const CONFIG={
+  whatsappNumber:"212XXXXXXXXX",
+  restaurantAddress:"Adresse exacte de La Madone, Laâyoune, Maroc"
+};
+```
+Remplacer le numéro par le WhatsApp officiel au format international, sans `+` ni espaces, et renseigner l'adresse exacte du restaurant.
 
-## Publication sur GitHub Pages
-1. Décompressez l'archive ZIP.
-2. Ouvrez votre dépôt GitHub.
-3. Téléversez `index.html` et le dossier `assets` à la racine du dépôt (pas le dossier parent).
-4. Faites un commit.
-5. Ouvrez **Settings → Pages**.
-6. Sélectionnez **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis sauvegardez.
-7. Attendez le déploiement et ouvrez l'URL affichée dans GitHub Pages.
+## À valider avec le gérant
+- Les plats, descriptions et prix affichés sont des exemples de démonstration, pas la carte officielle.
+- Ajouter les vraies photos du restaurant et des plats dans la section `#about` et dans les cartes de menu.
+- Confirmer l'adresse, les horaires, le numéro WhatsApp, les modes de service et les conditions de livraison.
+- Le trajet utilise Google Maps et nécessite une adresse de destination correcte.
 
-## À personnaliser avant la mise en ligne officielle
-- Confirmer le menu, les plats, les prix et les descriptions avec le restaurant.
-- Remplacer les visuels de référence par les photos officielles de La Madone lorsque disponibles.
-- Ajouter les coordonnées, horaires, téléphone et réseaux sociaux officiels.
-- Connecter le formulaire de réservation à un service réel (backend, email ou WhatsApp).
-- Les commandes, paiements et outils de gestion ne sont pas connectés dans cette version.
-
-## Important sur les visuels
-Les images fournies ont été intégrées dans le site comme visuels de référence et d'illustration. Certaines montrent des exemples d'interfaces de restaurants et de logiciels, et ne sont pas présentées comme des photos authentifiées de La Madone.
+## Limites techniques
+Cette version est un prototype front-end. Les demandes et commandes sont enregistrées dans le stockage local du navigateur pour démonstration ; elles ne sont pas envoyées vers un serveur et ne sont pas visibles par le gérant sur un autre appareil. Le tableau de bord est local et non sécurisé. Pour une exploitation commerciale, il faut ajouter un backend, une base de données, une authentification administrateur, une synchronisation des commandes, et une vraie intégration de notifications (WhatsApp Business/API ou autre). Aucun paiement en ligne n'est activé.
